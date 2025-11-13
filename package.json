@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "aws-sdk": "^2.1692.0",
+    "bluebird": "^3.7.2",
+    "parse-multipart": "^1.0.4",
+    "sha1": "^1.1.1"
+  }
+}
