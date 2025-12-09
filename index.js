@@ -17,10 +17,13 @@ const INTERNAL_SERVER_ERROR = 500
 
 const MAX_FILE_SIZE = 6 * 1024 * 1024; // 6MB
 
+/**
+ * 응답으로 줄 헤더를 설정합니다. 이를 설정하지 않으면 getErrorResponse를 받습니다.
+ */
 const headers = {
-    "Access-Control-Allow-Origin": "*", // CORS 헤더 추가, 배포 시 https://guidey.site와 *를 prod, dev 환경으로 나눠서 할 예정입니다.
-    "Access-Control-Allow-Headers": "*", // 필요한 경우 헤더 추가
-    "Access-Control-Allow-Methods": "OPTIONS,POST,GET", // 허용할 HTTP 메서드
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,POST,GET",
     "Content-Type": "application/json",
 }
 
@@ -86,6 +89,7 @@ const getSuccessResponse = (result) => {
  * @returns 
  */
 const getErrorResponse = (error) => {
+    console.error("Error occurred:", error.message);
     return {
         statusCode: INTERNAL_SERVER_ERROR,
         headers,
